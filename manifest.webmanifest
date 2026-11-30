@@ -1,0 +1,32 @@
+{
+ "name": "기타 연습실",
+ "short_name": "기타 연습실",
+ "description": "메트로놈, 반주, 지판, 코드표, 초견, 튜너, 녹음을 한 곳에 모은 기타 연습 앱",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f4f4f6",
+ "theme_color": "#2c5f9e",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
