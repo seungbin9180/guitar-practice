@@ -767,6 +767,9 @@ button.today{font-family:inherit;cursor:pointer}
 .bmrow .sc2{font-size:14px;padding:8px 12px}
 .bkfh{font-size:13px;color:var(--mut);margin:-2px 0 10px;line-height:1.5}
 #bkcard{margin-bottom:10px}
+
+/* 아이폰 홈 화면 앱(iOS 26): 내용이 화면보다 짧은 탭에서 화면이 상태바 높이만큼 짧아져 아래 탭 바가 떠 보이는 문제 (WebKit 301108) */
+@media (display-mode:standalone){html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}}
 </style></head><body><noscript><style>header.hd,main,nav#tabs{display:none!important}.nojs{max-width:520px;margin:0 auto;word-break:keep-all;padding:40px max(5vw,20px);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#16161a}.nojs h1{font-size:26px;line-height:1.25;margin:0 0 12px;letter-spacing:-.02em}.nojs p{margin:0 0 14px;color:#4a4a55}.nojs ol{margin:0 0 14px;padding-left:20px}.nojs li{margin:6px 0}.nojs b{color:#16161a}</style>
 <div class="nojs"><h1>미리보기에서는 앱이 움직이지 않아요</h1>
 <p>카카오톡이나 파일 앱의 미리보기는 자바스크립트를 끈 채로 파일을 보여줘서, 아래 탭 메뉴와 메트로놈·반주·튜너가 작동하지 않아요.</p>
