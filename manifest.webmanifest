@@ -1,14 +1,21 @@
 {
+ "id": "./",
  "name": "기타 연습실",
  "short_name": "기타 연습실",
- "description": "메트로놈, 반주, 지판, 코드표, 초견, 튜너, 녹음을 한 곳에 모은 기타 연습 앱",
+ "description": "메트로놈, 튜너, 반주, 지판, 코드표, 초견, 연습 타이머와 연습 펫을 한 곳에 모은 기타 연습 앱",
  "lang": "ko",
+ "dir": "ltr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#f4f4f6",
  "theme_color": "#2c5f9e",
+ "categories": [
+  "music",
+  "education",
+  "productivity"
+ ],
  "icons": [
   {
    "src": "icon-192.png",
