@@ -590,6 +590,20 @@ details.how li{margin:0 0 6px}
 .permbox b{font-size:15px;color:var(--fg)}.permbox span{font-size:14px;line-height:1.55;color:var(--fg2)}
 .permbox a{align-self:flex-start;text-decoration:none;margin-top:4px;font-weight:600;color:var(--fg)}
 
+/* 기타 소리로 확인 */
+.tks{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:10px 0 0;padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.tksw{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--fg);flex:none}
+.tksw input{width:18px;height:18px;margin:0;accent-color:var(--a)}
+.tksst{flex:1;min-width:150px;font-size:13px;color:var(--fg2);line-height:1.4;padding-left:16px;position:relative}
+.tksst::before{content:"";position:absolute;left:2px;top:.42em;width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.tks.ok .tksst::before{background:#30a46c;box-shadow:0 0 0 4px color-mix(in srgb,#30a46c 25%,transparent)}
+.tks.quiet .tksst::before{background:#d9a21b}.tks.hold .tksst::before,.tks.err .tksst::before{background:#e5484d}
+.tks.off .tksst::before{background:transparent;border:1.5px solid var(--mut);box-sizing:border-box}
+.tks.hold{border-color:color-mix(in srgb,#e5484d 45%,var(--bd))}
+.tkslv{width:54px;height:6px;border-radius:3px;background:var(--ac2);overflow:hidden;flex:none}
+.tkslv i{display:block;height:100%;width:0;background:#30a46c;border-radius:3px;transition:width .15s}
+.tks.off .tkslv,.tks.err .tkslv,.tks.idle .tkslv{display:none}
+.tksre{flex:none;font-size:13px!important;padding:6px 10px!important}
 /* ===== 반주 플레이어 ===== */
 .bkcard{background:var(--ac2);border-radius:18px;padding:16px 16px 14px}
 .bkt b{display:block;font-size:19px;line-height:1.3;color:var(--fg);word-break:keep-all;overflow-wrap:anywhere}
@@ -1274,6 +1288,22 @@ button.p.acdanger2{background:#c0392b;color:#fff}
 .prgbk{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;font-size:14px;color:var(--fg)}
 .prgbk input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--a)}
 .prgbk small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.4}
+/* 태블릿 · 데스크톱: 가운데 창, 넓으면 로그인·가입을 두 칸으로 */
+.acduo>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.acduo .acways{margin-top:0}
+@media (min-width:700px) and (min-height:500px){
+ .acsh{align-items:center;padding:24px}
+ .acbox{height:auto;max-height:min(900px,calc(100vh - 48px));max-height:min(900px,calc(100dvh - 48px));border-radius:22px;box-shadow:0 24px 64px rgba(0,0,0,.32);padding-bottom:0}
+ .acbox.wide{max-width:760px}
+ .acbd{flex:1 1 auto;min-height:0;padding:20px 24px 28px}
+ .acbar{padding:14px 16px 12px}
+}
+@media (min-width:960px) and (min-height:500px){
+ .acbox.two{max-width:880px}
+ .acbox.two .acduo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+ .acbox.two form.acduo{gap:28px}
+ .acbox.two .actabs{max-width:520px;margin-left:auto;margin-right:auto}
+}
 </style></head><body><noscript><style>header.hd,main,nav#tabs{display:none!important}.nojs{max-width:520px;margin:0 auto;word-break:keep-all;padding:40px max(5vw,20px);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#16161a}.nojs h1{font-size:26px;line-height:1.25;margin:0 0 12px;letter-spacing:-.02em}.nojs p{margin:0 0 14px;color:#4a4a55}.nojs ol{margin:0 0 14px;padding-left:20px}.nojs li{margin:6px 0}.nojs b{color:#16161a}</style>
 <div class="nojs"><h1>미리보기에서는 앱이 움직이지 않아요</h1>
 <p>카카오톡이나 파일 앱의 미리보기는 자바스크립트를 끈 채로 파일을 보여줘서, 아래 탭 메뉴와 메트로놈·반주·튜너가 작동하지 않아요.</p>
@@ -1322,10 +1352,14 @@ button.p.acdanger2{background:#c0392b;color:#fff}
 <div class="tkcat" id="tkcat" hidden></div>
 <input id="plmemo" class="plmemo" maxlength="80" placeholder="메모 (선택) · 예: 펜타토닉 2번 폼 100 BPM">
 <div class="tkr"><button class="p" id="tkgo">시작</button><button class="sc" id="tksv">저장</button><button class="sc" id="tkrs">리셋</button></div>
+<div class="tks idle" id="tks"><label class="tksw"><input type="checkbox" id="tksOn" checked><span>기타 소리로 확인</span></label><span class="tksst" id="tksSt" aria-live="polite"></span><span class="tkslv" aria-hidden="true"><i id="tksLv"></i></span><button type="button" class="sc2 tksre" id="tksRe" hidden>마이크 다시 허용</button></div>
+<div class="permbox" id="tksPerm" hidden></div>
 <p class="hint" id="tki"></p>
 <details class="tkga"><summary>스톱워치 규칙 · 다른 앱 잠그기</summary><ul>
 <li>스톱워치가 도는 동안 다른 앱으로 나가거나 화면이 꺼지면 스톱워치가 멈추고, 그동안은 펫도 자라지 않아요.</li>
-<li>20~30분마다 “아직 연습 중이에요?”가 떠요. 3분 안에 누르지 않으면 멈추고, 창이 뜬 뒤의 시간은 빼요.</li>
+<li><b>기타 소리로 확인</b>(기본으로 켜져 있어요): 스톱워치가 도는 동안 마이크로 기타 소리를 들어요. 30초 넘게 조용하면 스톱워치가 멈추고 조용했던 시간은 빼요. 다시 치면 이어서 재요. 초견 탭에서 쌓이는 시간도 기타 소리가 들릴 때만 쌓여요. 소리는 기기 안에서만 확인하고 녹음하거나 보내지 않아요.</li>
+<li>앱이 틀어 주는 메트로놈 클릭은 빼고 듣지만, 반주나 말소리도 소리로 칠 수 있어요. 이어폰을 쓰면 더 정확해요.</li>
+<li>소리 확인을 끄거나 마이크를 허용하지 않으면 20~30분마다 “아직 연습 중이에요?”가 떠요. 3분 안에 누르지 않으면 멈추고, 창이 뜬 뒤의 시간은 빼요.</li>
 <li>다른 앱을 아예 못 열게 잠그려면 아이폰의 <b>사용법 유도</b>를 써요. 설정 › 손쉬운 사용 › 사용법 유도를 켜고 암호를 정한 뒤, 이 앱에서 측면 버튼(홈 버튼이 있으면 홈 버튼)을 세 번 눌러 시작해요. 끝낼 때도 세 번 누르고 암호를 넣어요. 안드로이드는 설정에서 ‘앱 고정’을 찾아 켜요.</li>
 </ul></details>
 </div>
@@ -1669,7 +1703,7 @@ button.p.acdanger2{background:#c0392b;color:#fff}
 </div></div>
 <script>
 /* 계정 동기화: 설정이 바뀐 시각을 적어 두고, 다른 기기에서 받아 둔 설정은 앱을 열 때 먼저 적용해요 */
-var CSK=['metro3','mgame','earStat','earMode','fbl','cgt','sgx','tkind','cin','ckv','pview2'];
+var CSK=['metro3','mgame','earStat','earMode','fbl','cgt','sgx','tkind','cin','ckv','pview2','tksnd'];
 (function(){try{const S=Storage.prototype,o=S.setItem,LS=localStorage,meta=()=>{try{return JSON.parse(LS.getItem('csMeta')||'{}')||{}}catch(e){return{}}};
  window.csSetRaw=(k,v)=>o.call(LS,k,v);window.csMeta=meta;
  let pend=null;try{pend=JSON.parse(LS.getItem('csPend')||'null')}catch(e){}
@@ -1681,7 +1715,7 @@ var CSK=['metro3','mgame','earStat','earMode','fbl','cgt','sgx','tkind','cin','c
   if(mine&&old!==String(v)&&(old!==null||window.csTouched))try{const m=meta();m[k]=Date.now();o.call(LS,'csMeta',JSON.stringify(m));if(typeof csDirty=='function')csDirty(k)}catch(e){}}}catch(e){}})();
 /* 아이폰 홈 화면 앱(iOS 26): 내용이 화면보다 짧은 탭에서는 화면이 상태바 높이만큼 짧게 잡혀 아래 탭 바가 떠요.
    문서를 늘 화면 높이 이상으로 두면 화면을 끝까지 써요. (WebKit 301108) */
-const APPV='39';
+const APPV='41';
 (function(){const ios=/iPhone|iPod/.test(navigator.userAgent)&&navigator.standalone===true;if(!ios)return;
  const fit=()=>{const pt=innerHeight>=innerWidth,H=pt?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);document.documentElement.style.minHeight=H+'px'};
  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit)})();
@@ -3402,7 +3436,7 @@ async function mediaGet(c,simple){
  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
  try{return await navigator.mediaDevices.getUserMedia(c)}
  catch(e){const n=e&&e.name;if(simple&&/Overconstrained|ConstraintNotSatisfied|TypeError|NotReadable|NotFound/.test(n||'')){try{return await navigator.mediaDevices.getUserMedia(simple)}catch(e2){mediaIdle(true);throw e2}}mediaIdle(true);throw e}}
-function mediaIdle(force){try{if(navigator.audioSession&&(force||(!TS&&!(typeof GMS!='undefined'&&GMS))))navigator.audioSession.type='playback'}catch(e){}}
+function mediaIdle(force){try{if(navigator.audioSession&&(force||(!TS&&!(typeof GMS!='undefined'&&GMS)&&!(typeof TKS!='undefined'&&TKS.stream))))navigator.audioSession.type='playback'}catch(e){}}
 function mediaMsg(e,kind){const cam=kind=='cam',what=cam?'카메라·마이크':'마이크',n=(e&&e.name)||'',use=cam?'녹화':'튜너';
  if(inClaude())return{t:`Claude 안에서는 ${what}를 쓸 수 없어요.`,d:`아래 버튼으로 앱 주소를 열면 ${use}가 돼요. 홈 화면에 추가한 앱에서도 돼요.`,link:true};
  if(n=='InApp'||inApp())return{t:`이 앱 안의 브라우저에서는 ${what}가 막혀 있어요.`,d:isIOS()?'화면 아래나 위의 메뉴(⋯ 또는 공유 버튼)에서 "Safari로 열기"를 누른 다음 다시 시도해 주세요.':'메뉴(⋮)에서 "다른 브라우저로 열기"를 눌러 Chrome으로 연 다음 다시 시도해 주세요.'};
@@ -3807,10 +3841,10 @@ let pLastE=0,pLastT=Date.now(),pAct=0;
 /* 초견 탭에서 연습 중인지: 그 화면이 열려 있고, 재생 중이거나 2분 안에 화면을 만졌으면 */
 function pSightKey(){try{if(S[curTab].id!='sight')return null;const k=!$('#scp').hidden?'chord':!$('#smp').hidden?'mel':!$('#srp').hidden?'rhy':null;if(!k)return null;const a=Date.now()-pAct;if(a<120000||(sgOn||mOn||rOn)&&a<1800000)return k}catch(x){}return null}
 function pTick(){if(!PET)return;const now=Date.now();tkgTick(now);const dtw=Math.min(3,Math.max(0,(now-pLastT)/1000));pLastT=now;pQDay();let e=0;try{e=tkE()}catch(x){}let d=0;
- if(!TKG.chk){if(e>=pLastE)d=e-pLastE;pLastE=e;if(d>TKG_WAIT+120)d=0}
+ if(!TKG.chk){const ee=tksCap(e);if(ee>=pLastE)d=ee-pLastE;pLastE=ee;if(d>TKG_WAIT+120)d=0}
  const qk=(QS.find(q=>q[2]==plCur)||[])[0];let add=d,au=false;
  if(d>0&&qk)PET.q.t[qk]+=d;
- if(!TK.run&&!document.hidden){const k=pSightKey();if(k){PET.q.t[k]+=dtw;add+=dtw;au=true}}
+ if(!TK.run&&!document.hidden){const k=pSightKey();if(k&&tksSightOk(now)){PET.q.t[k]+=dtw;add+=dtw;au=true}}
  if(add>0){const dk=pToday();PET.log[dk]=(PET.log[dk]||0)+add;PET.tot=(PET.tot||0)+add;const c=pCur(),s0=pStage(c);c.xp+=add;PET.last=now;const s1=pStage(c);if(s1>s0)for(let s=s0+1;s<=s1;s++)pEvolve(c,s);pSave()}else if(pDirty)pSave();
  pLive(TK.run&&!TKG.chk||au);if(pTab=='r'){const w=pHM(pWeek()),a=$('#prMyW'),b=$('#prMyT');if(a)a.textContent=w;if(b)b.textContent=w}
  try{if(pPend.length&&S[curTab].id=='timer'&&!GMS&&!document.hidden&&!TKG.chk)pShowPend()}catch(x){}}
@@ -3893,7 +3927,7 @@ setTimeout(()=>{try{petInit()}catch(e){console.error(e)}},0);
 var TKG={next:0,chk:null,ring:0,toast:false};
 const tkgGap=()=>1200+Math.random()*600,TKG_WAIT=180;
 const pHM=s=>{const m=Math.floor(Math.max(0,s)/60),h=Math.floor(m/60);return h?h+'시간 '+(m%60)+'분':m+'분'};
-function tkPauseAt(e,why){if(!TK.run)return;TK.acc=Math.max(0,Math.min(tkE(),e));tkTrim();TK.run=false;tkWake(false);TKG.next=0;tkgClose();pLastE=TK.acc;tkgAway(why);tkDraw();trk()}
+function tkPauseAt(e,why){if(!TK.run)return;TK.acc=Math.max(0,Math.min(tkE(),e));tkTrim();TK.run=false;tkWake(false);TKG.next=0;tkgClose();pLastE=TK.acc;tkgAway(why);tksStop();tkDraw();trk()}
 function tkgAway(why){const b=$('#tkAway');if(!b)return;const n=why=='nochk';
  $('#tkAwT').textContent=n?'대답이 없어서 멈췄어요':'다른 앱으로 나가서 멈췄어요';
  $('#tkAwS').textContent=n?'확인 창이 뜬 뒤의 시간은 빼 두었어요. 계속 연습할 거면 눌러 주세요.':'스톱워치가 도는 동안은 이 앱을 켜 두고 있을 때만 시간이 쌓여요.';b.hidden=false}
@@ -3913,15 +3947,69 @@ function tkgTick(now){
  if(!TK.run){if(TKG.chk)tkgClose();return}
  if(TKG.chk){const l=tkgCount(),k=Math.floor((now-TKG.chk.at)/40000);if(k>TKG.ring){TKG.ring=k;tkgRing()}
   if(l<=0){tkPauseAt(TKG.chk.e,'nochk');try{if(S[curTab].id!='timer')tkgToast('대답이 없어서 멈췄어요 · 눌러서 타이머로')}catch(x){}}return}
+ if(tksLive()){TKG.next=0;return}
  const e=tkE();if(!TKG.next)TKG.next=e+tkgGap();
  if(e>=TKG.next){if(typeof GMS!='undefined'&&GMS)TKG.next=e+300;else tkgAsk()}}
 function tkgInit(){const g=$('#tkgo').onclick,v=$('#tksv').onclick,r=$('#tkrs').onclick;
- $('#tkgo').onclick=e=>{const was=TK.run;g(e);tkgHide();if(!was&&TK.run)TKG.next=tkE()+tkgGap();else if(!TK.run)tkgClose()};
- $('#tksv').onclick=e=>{v(e);tkgHide();TKG.next=0;tkgClose()};$('#tkrs').onclick=e=>{r(e);tkgHide();TKG.next=0;tkgClose()};
+ $('#tkgo').onclick=e=>{const was=TK.run;g(e);tkgHide();if(!was&&TK.run){TKG.next=tkE()+tkgGap();tksGo()}else if(!TK.run){tkgClose();tksStop()}};
+ $('#tksv').onclick=e=>{v(e);tkgHide();TKG.next=0;tkgClose();tksStop()};$('#tkrs').onclick=e=>{r(e);tkgHide();TKG.next=0;tkgClose();tksStop()};tksInit();
  $('#tkAwGo').onclick=()=>{if(!TK.run)$('#tkgo').click();tkgHide()};$('#tkChY').onclick=tkgYes;
  document.body.appendChild($('#tkChk'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)tkgLeave();else if(TKG.toast){TKG.toast=false;setTimeout(()=>{try{if(S[curTab].id!='timer')tkgToast('스톱워치가 멈췄어요 · 눌러서 타이머로')}catch(x){}pSay('기다렸어요! 계속할까요?',3000)},300)}});
  addEventListener('pagehide',tkgLeave);document.addEventListener('freeze',tkgLeave)}
+
+/* ===== 기타 소리로 확인: 스톱워치가 도는 동안 마이크로 듣고, 30초 넘게 조용하면 멈춰요. 다시 치면 이어서 재요 =====
+   소리는 기기 안에서 크기와 음높이만 보고 버려요(녹음·전송 없음). 짧은 클릭(메트로놈)은 빼고, 0.2초 넘게 이어지는 음이 있는 소리만 쳐요. */
+var TKS={on:true,stream:null,an:null,buf:null,nodes:null,iv:0,st:'off',busy:false,lastT:0,lastE:0,held:false,heldAt:0,G:30000,nf:-70,hist:[],lvl:-99,dT:0};
+try{TKS.on=localStorage.getItem('tksnd')!=='0'}catch(e){}
+const tksLive=()=>TKS.on&&!!TKS.stream&&TKS.st=='listen';
+const tksCap=e=>TK.run&&tksLive()?Math.min(e,TKS.lastE):e;
+const tksSightOk=now=>!TKS.on||TKS.st=='deny'||!!TKS.stream&&now-TKS.lastT<TKS.G;
+function tksWant(){if(!TKS.on||TKS.st=='deny'||document.hidden)return false;if(TK.run||TKS.held)return true;try{return !!pSightKey()}catch(e){return false}}
+async function tksStart(){if(!TKS.on||TKS.stream||TKS.busy)return;TKS.busy=true;TKS.st='ask';tksDraw();let st;
+ try{st=await mediaGet({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}},{audio:true})}
+ catch(e){TKS.busy=false;TKS.st='deny';try{mediaBox($('#tksPerm'),e,'mic')}catch(x){}tksDraw();return}
+ TKS.busy=false;if(!tksWant()){st.getTracks().forEach(t=>t.stop());TKS.st='off';try{mediaIdle()}catch(x){}tksDraw();return}
+ const c=ac();try{if(c.state!=='running')c.resume()}catch(e){}
+ const src=c.createMediaStreamSource(st),an=c.createAnalyser(),z=c.createGain();an.fftSize=2048;z.gain.value=0;src.connect(an);an.connect(z);z.connect(c.destination);
+ TKS.stream=st;TKS.an=an;TKS.nodes=[src,an,z];TKS.buf=new Float32Array(2048);TKS.st='listen';TKS.hist=[];TKS.nf=-70;TKS.lastT=Date.now();TKS.lastE=tkE();
+ const pb=$('#tksPerm');if(pb)pb.hidden=true;clearInterval(TKS.iv);TKS.iv=setInterval(tksTick,100);tksDraw()}
+function tksStop(){clearInterval(TKS.iv);TKS.iv=0;if(TKS.stream){try{TKS.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{TKS.nodes.forEach(n=>n.disconnect())}catch(e){}}
+ const had=!!TKS.stream;TKS.stream=null;TKS.an=null;TKS.nodes=null;TKS.held=false;if(TKS.st!='deny')TKS.st='off';if(had)try{mediaIdle()}catch(e){}tksDraw()}
+/* 시작·계속을 눌렀을 때: 마이크를 열고, 그때부터 30초 안에 소리가 나야 해요 */
+function tksGo(){TKS.held=false;if(!TKS.on)return tksDraw();if(TKS.st=='deny')TKS.st='off';if(TKS.stream){TKS.lastT=Date.now();TKS.lastE=tkE();tksDraw()}else tksStart()}
+/* 기타 소리 같은지: 정규화한 자기상관으로 65~1300Hz 사이에 또렷한 주기가 있는지 봐요 */
+function tksPitched(b,sr){const N=1024,x=new Float32Array(N);for(let i=0;i<N;i++)x[i]=b[2*i]||0;const r=sr/2,lo=Math.max(2,Math.floor(r/1300)),hi=Math.min(N>>1,Math.ceil(r/65));let best=0;
+ for(let L=lo;L<=hi;L++){let s=0,e1=0,e2=0;for(let i=0;i<N-L;i++){const a=x[i],c=x[i+L];s+=a*c;e1+=a*a;e2+=c*c}const v=s/Math.sqrt(e1*e2+1e-12);if(v>best)best=v}return best}
+function tksTick(){if(!TKS.an)return;const now=Date.now(),b=TKS.buf;TKS.an.getFloatTimeDomainData(b);let s=0;for(let i=0;i<b.length;i++)s+=b[i]*b[i];
+ const db=20*Math.log10(Math.sqrt(s/b.length)+1e-9);TKS.lvl=db;if(db<TKS.nf)TKS.nf=TKS.nf*.6+db*.4;else TKS.nf+=.015;TKS.nf=Math.max(-95,Math.min(-38,TKS.nf));
+ const snd=db>Math.max(-60,TKS.nf+12)&&tksPitched(b,TKS.an.context.sampleRate)>.5;TKS.hist.push(snd);if(TKS.hist.length>6)TKS.hist.shift();
+ const H=TKS.hist,n=H.length,heard=n>=2&&H[n-1]&&H[n-2];
+ if(heard){TKS.lastT=now;if(TK.run)TKS.lastE=tkE();else if(TKS.held)tksResume()}
+ else if(TK.run&&now-TKS.lastT>TKS.G)tksHold();
+ if(now-TKS.dT>250){TKS.dT=now;tksDraw()}}
+/* 조용해서 멈추기: 마지막으로 소리가 난 때로 되돌리고, 계속 들으면서 기다려요 */
+function tksHold(){if(!TK.run)return;TK.acc=Math.max(0,Math.min(tkE(),TKS.lastE));tkTrim();TK.run=false;TKS.held=true;TKS.heldAt=Date.now();pLastE=TK.acc;TKG.next=0;tkgClose();
+ TK.msg='기타 소리가 안 들려서 멈췄어요. 다시 치면 이어서 재요.';tkDraw();trk();tksDraw();try{if(S[curTab].id!='timer')tkgToast('기타 소리가 안 들려서 멈췄어요 · 치면 다시 재요')}catch(e){}}
+function tksResume(){if(TK.run||!TKS.held)return;TKS.held=false;TK.msg='';TK.st=Date.now();TK.run=true;TKS.lastT=Date.now();TKS.lastE=tkE();pLastE=tkE();TKG.next=0;tkWake(true);tkDraw();trk();tksDraw()}
+function tksDraw(){const el=$('#tksSt');if(!el)return;const now=Date.now();let t,c;
+ if(!TKS.on){t='꺼짐 · 대신 20~30분마다 연습 중인지 물어봐요';c='off'}
+ else if(TKS.st=='ask'){t='마이크 허용을 기다리는 중이에요…';c='idle'}
+ else if(TKS.st=='deny'){t='마이크를 쓸 수 없어서 20~30분마다 연습 중인지 물어봐요';c='err'}
+ else if(TKS.held){t='조용해서 멈췄어요 · 기타를 치면 다시 재요';c='hold'}
+ else if(TKS.stream&&TK.run){const q=(now-TKS.lastT)/1000;if(q<3){t='기타 소리가 들려요';c='ok'}else{t=`조용해요 · ${Math.max(0,Math.ceil(TKS.G/1000-q))}초 뒤에 멈춰요`;c='quiet'}}
+ else if(TKS.stream){const q=(now-TKS.lastT)/1000;t=q<3?'초견 연습 소리가 들려요':'초견 탭 · 기타 소리가 들릴 때만 펫이 자라요';c=q<3?'ok':'quiet'}
+ else{t='시작하면 마이크로 기타 소리를 들어요. 소리가 날 때만 시간이 쌓여요';c='idle'}
+ if(el.textContent!==t)el.textContent=t;const w=$('#tks');if(w&&w.className!=='tks '+c)w.className='tks '+c;
+ const lv=$('#tksLv');if(lv)lv.style.width=TKS.stream?Math.max(0,Math.min(100,(TKS.lvl+70)*1.7)).toFixed(0)+'%':'0%';const re=$('#tksRe');if(re)re.hidden=TKS.st!='deny'}
+function tksInit(){const ck=$('#tksOn');if(!ck)return;ck.checked=TKS.on;
+ ck.onchange=()=>{TKS.on=ck.checked;try{localStorage.setItem('tksnd',TKS.on?'1':'0')}catch(e){}if(!TKS.on){tksStop();TKS.st='off';const pb=$('#tksPerm');if(pb)pb.hidden=true}else{TKS.st='off';if(TK.run)tksGo()}tksDraw()};
+ $('#tksRe').onclick=()=>{TKS.st='off';tksGo()};
+ /* 1초마다: 필요할 때만 마이크를 열고 닫아요(스톱워치가 돌 때, 조용해서 멈춰 둔 동안, 초견 탭에서 연습할 때) */
+ setInterval(()=>{const want=tksWant();if(want&&!TKS.stream&&!TKS.busy)tksStart();else if(!want&&TKS.stream){const held=TKS.held;tksStop();if(held&&!TK.run){TK.msg='듣기를 멈췄어요. 계속을 누르면 다시 재요.';tkDraw()}}
+  if(TKS.held&&Date.now()-TKS.heldAt>300000){tksStop();TK.msg='오래 조용해서 듣기를 멈췄어요. 계속을 누르면 다시 재요.';tkDraw()}
+  if(!TKS.iv)tksDraw()},1000);
+ tksDraw()}
 /* ===== 순위: 기록 코드를 주고받아 이번 주 연습 시간을 겨뤄요 ===== */
 const pWS=()=>{const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return day(x)};
 function pWeek(){const ws=pWS(),td=pToday();let s=0;for(const k in PET.log)if(k>=ws&&k<=td)s+=PET.log[k];return s}
@@ -4153,46 +4241,48 @@ function acCard(){const el=$('#acCard');if(!el)return;if(!acAvail()){el.hidden=t
  $('#acGo').onclick=acOpen}
 function acOpen(){const sh=$('#acSh');sh.hidden=false;document.documentElement.classList.add('gnoscroll');ACS.msg='';ACS.view=!ACS.u?'login':ACS.prof&&ACS.prof.role=='teacher'?'t':'s';if(ACS.view=='s')acLS('acSeen',String(Date.now()));
  acRender();if(!ACS.listen)acStart().then(()=>acRender()).catch(e=>{ACS.ok=0,ACS.msg=acMsgOf(e);acRender()});if(ACS.view=='t')acTLoad();setTimeout(()=>{const x=$('#acX');if(x)x.focus()},50)}
-function acClose(){$('#acSh').hidden=true;document.documentElement.classList.remove('gnoscroll');ACS.stu=null;acCard()}
+function acClose(){ACS.lastV='';$('#acSh').hidden=true;document.documentElement.classList.remove('gnoscroll');ACS.stu=null;acCard()}
 function acGo(v){ACS.view=v;ACS.msg='';ACS.del='';acRender();const b=$('#acBd');if(b)b.scrollTop=0}
 const acTabs=c=>`<div class="acseg actabs">${[['login','로그인'],['joinP','개인'],['joinS','학원 학생'],['joinT','선생님']].map(([v,l])=>v==c?`<button type="button" class="on">${l}</button>`:`<button type="button" data-act="go" data-v="${v}">${l}</button>`).join('')}</div>`;
 function acRender(){const sh=$('#acSh');if(!sh||sh.hidden)return;let v=ACS.view,h='',T='학원';
  if(ACS.u&&(v=='login'||v=='joinP'||v=='joinS'||v=='joinT'))v=ACS.view=ACS.prof&&ACS.prof.role=='teacher'?'t':'s';
  if(!ACS.u&&!['login','joinP','joinS','joinT','reset'].includes(v))v=ACS.view='login';
  const M=ACS.msg?`<p class="acmsg${ACS.ok?' ok':''}" role="${ACS.ok?'status':'alert'}">${acE(ACS.msg)}</p>`:'';
- if(v=='login'){T='로그인';h=`${acTabs('login')}
+ if(v=='login'){T='로그인';h=`${acTabs('login')}<div class="acduo"><div class="acl">
   <form data-form="login" class="acf"><label>이메일<input name="email" type="email" autocomplete="email" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required minlength="6"></label>${M}<button class="p">로그인</button></form>
-  <button type="button" class="aclink" data-act="go" data-v="reset">비밀번호를 잊었어요</button>
+  <button type="button" class="aclink" data-act="go" data-v="reset">비밀번호를 잊었어요</button></div><div class="acr">
   <div class="acways"><div><b>개인</b><p>연습 기록·펫·설정을 계정에 백업해서 폰을 바꾸거나 다른 기기에서도 이어서 써요. 친구 순위와 모든 사용자와 겨루는 전체 순위도 저절로 바뀌어요.</p></div><div><b>학원 학생 · 선생님</b><p>학원에 가입하면 연습 기록이 선생님께 전달되고, 선생님이 댓글·총평·과제로 피드백해 줘요. 개인 기능도 같이 써요.</p></div></div>
-  <p class="acnote">로그인하지 않아도 모든 연습 기능은 그대로 써요. 기록은 이 기기에만 저장돼요.</p>`}
+  <p class="acnote">로그인하지 않아도 모든 연습 기능은 그대로 써요. 기록은 이 기기에만 저장돼요.</p></div></div>`}
  else if(v=='joinP'){T='개인 가입';h=`${acTabs('joinP')}
-  <form data-form="joinP" class="acf"><label>이름 <small>계정과 친구 순위에 보이는 이름</small><input name="name" maxlength="30" autocomplete="nickname" required value="${acE((typeof PET!='undefined'&&PET&&PET.me&&PET.me.n)||'')}"></label>
-  <label>이메일<input name="email" type="email" autocomplete="email" required></label><label>비밀번호 <small>6자 이상</small><input name="pw" type="password" autocomplete="new-password" minlength="6" required></label>
+  <form data-form="joinP" class="acf acduo"><div class="acl"><label>이름 <small>계정과 친구 순위에 보이는 이름</small><input name="name" maxlength="30" autocomplete="nickname" required value="${acE((typeof PET!='undefined'&&PET&&PET.me&&PET.me.n)||'')}"></label>
+  <label>이메일<input name="email" type="email" autocomplete="email" required></label><label>비밀번호 <small>6자 이상</small><input name="pw" type="password" autocomplete="new-password" minlength="6" required></label></div><div class="acr">
   <div class="acagree"><b>개인정보 수집·이용 안내</b><ul><li>모으는 정보: 이름, 이메일, 연습 기록(항목·시간·메모), 연습 펫, 앱 설정</li><li>쓰는 곳: 기록 백업과 여러 기기에서 이어 쓰기, 친구 순위</li><li>순위에 보이는 것: 이름, 이번 주·전체 연습 시간, 연속 연습일, 펫 — 친구 순위는 친구 코드를 주고받은 사람에게, 전체 순위는 모든 사용자에게 (전체 순위는 언제든 끌 수 있어요)</li><li>이 기기에 있던 기록과 펫도 계정에 함께 저장돼요</li><li>보관: 계정을 지우면 바로 지워요</li></ul><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 전체 보기</a></div>
   <label class="acck"><input type="checkbox" name="age"> [필수] 만 14세 이상이에요</label>
-  <label class="acck"><input type="checkbox" name="agree"> [필수] 개인정보 수집·이용에 동의해요</label>${M}<button class="p">가입하기</button></form>
-  <p class="acnote">만 14세 미만은 학원 선생님께 학원 코드를 받아 학원 학생으로 가입해요(보호자 동의를 거쳐요).</p>`}
+  <label class="acck"><input type="checkbox" name="agree"> [필수] 개인정보 수집·이용에 동의해요</label>${M}<button class="p">가입하기</button>
+  <p class="acnote">만 14세 미만은 학원 선생님께 학원 코드를 받아 학원 학생으로 가입해요(보호자 동의를 거쳐요).</p></div></form>`}
  else if(v=='reset'){T='비밀번호 다시 만들기';h=`<form data-form="reset" class="acf"><label>가입한 이메일<input name="email" type="email" autocomplete="email" required></label>${M}<button class="p">재설정 메일 보내기</button></form><button type="button" class="aclink" data-act="go" data-v="login">로그인으로 돌아가기</button>`}
  else if(v=='joinS'){T='학원 학생 가입';h=`${acTabs('joinS')}
-  <form data-form="joinS" class="acf"><label>이름 <small>선생님께 보이는 이름</small><input name="name" maxlength="30" autocomplete="name" required></label>
+  <form data-form="joinS" class="acf acduo"><div class="acl"><label>이름 <small>선생님께 보이는 이름</small><input name="name" maxlength="30" autocomplete="name" required></label>
   <label>학원 코드 <small>선생님께 받은 6자리</small><input name="code" maxlength="6" autocapitalize="characters" autocomplete="off" required class="accode"></label>
   <label>이메일<input name="email" type="email" autocomplete="email" required></label><label>비밀번호 <small>6자 이상</small><input name="pw" type="password" autocomplete="new-password" minlength="6" required></label>
   <label class="acck"><input type="checkbox" name="u14" data-act="u14"> 만 14세 미만이에요</label>
   <div class="acg" id="acG" hidden><p>만 14세 미만은 법에 따라 보호자 동의가 필요해요. 보호자 정보를 적어 주시면 선생님이 보호자 동의를 확인한 뒤 가입을 승인해요.</p>
   <label>보호자 이름<input name="gname" maxlength="30"></label><label>보호자 연락처 <small>전화번호나 이메일</small><input name="gcontact" maxlength="60"></label>
-  <label class="acck"><input type="checkbox" name="gok"> [필수] 보호자가 아래 개인정보 수집·이용에 동의했어요</label></div>
+  <label class="acck"><input type="checkbox" name="gok"> [필수] 보호자가 개인정보 수집·이용 안내에 동의했어요</label></div></div><div class="acr">
   <div class="acagree"><b>개인정보 수집·이용 안내</b><ul><li>모으는 정보: 이름, 이메일, 연습 기록(항목·시간·메모)${'<span class="acu14"> , 보호자 이름·연락처</span>'}</li><li>쓰는 곳: 우리 학원 선생님의 연습 관리와 피드백, 내 기록 백업</li><li>보는 사람: 같은 학원 선생님만 (다른 학생은 못 봐요)</li><li>보관: 탈퇴하거나 학원에서 나가면 바로 지워요</li></ul><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 전체 보기</a></div>
-  <label class="acck"><input type="checkbox" name="agree"> [필수] 개인정보 수집·이용에 동의해요</label>${M}<button class="p">가입하고 승인 요청</button></form>`}
+  <label class="acck"><input type="checkbox" name="agree"> [필수] 개인정보 수집·이용에 동의해요</label>${M}<button class="p">가입하고 승인 요청</button></div></form>`}
  else if(v=='joinT'){T='선생님 가입';h=`${acTabs('joinT')}
-  <form data-form="joinT" class="acf"><label>선생님 이름<input name="name" maxlength="30" autocomplete="name" required></label><label>학원 이름<input name="aname" maxlength="40" required></label>
-  <label>이메일<input name="email" type="email" autocomplete="email" required></label><label>비밀번호 <small>6자 이상</small><input name="pw" type="password" autocomplete="new-password" minlength="6" required></label>
+  <form data-form="joinT" class="acf acduo"><div class="acl"><label>선생님 이름<input name="name" maxlength="30" autocomplete="name" required></label><label>학원 이름<input name="aname" maxlength="40" required></label>
+  <label>이메일<input name="email" type="email" autocomplete="email" required></label><label>비밀번호 <small>6자 이상</small><input name="pw" type="password" autocomplete="new-password" minlength="6" required></label></div><div class="acr">
   <div class="acagree"><b>선생님이 지켜 주세요</b><ul><li>학생 정보와 연습 기록은 학원 연습 관리에만 써요.</li><li>만 14세 미만 학생은 보호자 동의를 확인한 뒤에 승인해요.</li><li>그만둔 학생은 목록에서 내보내면 그 학생의 기록도 지워져요.</li></ul><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 전체 보기</a></div>
-  <label class="acck"><input type="checkbox" name="agree"> [필수] 내 이름·이메일 수집·이용에 동의해요</label><label class="acck"><input type="checkbox" name="agree2"> [필수] 위 내용을 지킬게요</label>${M}<button class="p">학원 만들기</button></form>`}
+  <label class="acck"><input type="checkbox" name="agree"> [필수] 내 이름·이메일 수집·이용에 동의해요</label><label class="acck"><input type="checkbox" name="agree2"> [필수] 위 내용을 지킬게요</label>${M}<button class="p">학원 만들기</button></div></form>`}
  else if(v=='s')({T,h}=acViewS(M));
  else if(v=='t')({T,h}=acViewT(M));
  else if(v=='stu')({T,h}=acViewStu(M));
  else if(v=='acct')({T,h}=acViewAcct(M));
- $('#acT').textContent=T;$('#acBack').style.visibility=(v=='stu'||v=='acct'||v=='reset')?'visible':'hidden';$('#acBd').innerHTML=h}
+ $('#acT').textContent=T;$('#acBack').style.visibility=(v=='stu'||v=='acct'||v=='reset')?'visible':'hidden';$('#acBd').innerHTML=h;
+ const bx=$('#acSh .acbox'),two=['login','joinP','joinS','joinT'].includes(v);bx.classList.toggle('two',two);bx.classList.toggle('wide',!two&&v!='reset');
+ if(v!=ACS.lastV){ACS.lastV=v;if(['login','joinP','joinS','joinT','reset'].includes(v))try{if(matchMedia('(pointer:fine)').matches){const i=$('#acBd form input:not([type=checkbox])');if(i&&!i.value)i.focus()}}catch(e){}}}
 function acTaskHTML(t,logs,teacher){const p=acProg(t,logs),pct=Math.min(100,p.done/Math.max(1,t.days)*100),past=t.to<pToday();
  return `<div class="actk${p.done>=t.days?' done':''}"><div class="actkh"><b>${acE(t.title)}</b><span>${p.done}/${t.days}일${p.done>=t.days?' ✓':''}</span></div><div class="acbar2"><i style="width:${pct.toFixed(0)}%"></i></div><small>${acE(t.from.slice(5).replace('-','/'))} ~ ${acE(t.to.slice(5).replace('-','/'))} · ${t.item?acE(t.item)+' ':''}하루 ${t.min}분 이상 · 지금까지 ${hm(p.tot)}${past?' · 기간 끝남':''}</small>${teacher?`<button type="button" class="aclink acdel" data-act="tdel" data-id="${acE(t.id)}">${ACS.del=='t'+t.id?'정말 지울까요?':'과제 지우기'}</button>`:''}</div>`}
 function acViewS(M){const p=ACS.prof;if(!p)return{T:'내 계정',h:'<p class="acnote">계정 정보를 불러오는 중이에요…</p>'+M};
@@ -4286,9 +4376,9 @@ async function acSubmit(k,f){const btn=f.querySelector('button.p');if(btn){if(bt
   else{const n={kind:'log',ref:id,text:v.text.slice(0,1000),at:Date.now(),by:ACS.prof.name||'선생님',info:`${d.getMonth()+1}/${d.getDate()} ${l.i} ${hm(l.d)}`};await acNoteRef(ACS.stu,'l-'+id).set(n);ACS.snotes=[Object.assign({id:'l-'+id},n)].concat(ACS.snotes.filter(x=>x.id!='l-'+id))}ACS.open['c'+id]=false}
  else if(k=='delme'){await acDeleteMe(v.pw);ACS.msg='';acGo('login')}
  acRender()}catch(e){const m=e&&e.m||acMsgOf(e);ACS.ok=0;ACS.msg=m;if(document.contains(f))acFormMsg(f,m);else acRender()}finally{if(btn&&document.contains(btn))btn.disabled=false}}
-function acFormMsg(f,m){let p=f.querySelector('.acmsg');if(!p){p=document.createElement('p');p.className='acmsg';p.setAttribute('role','alert');f.insertBefore(p,f.querySelector('button.p'))}p.textContent=m;try{p.scrollIntoView({block:'nearest'})}catch(e){}}
+function acFormMsg(f,m){let p=f.querySelector('.acmsg');if(!p){p=document.createElement('p');p.className='acmsg';p.setAttribute('role','alert');const b=f.querySelector('button.p');(b?b.parentNode:f).insertBefore(p,b)}p.textContent=m;try{p.scrollIntoView({block:'nearest'})}catch(e){}}
 function acInit(){const el=$('#acCard');if(!el)return;document.body.appendChild($('#acSh'));
- $('#acX').onclick=acClose;$('#acBack').onclick=()=>{ACS.stu=null;acGo(ACS.prof&&ACS.prof.role=='teacher'?'t':ACS.u?'s':'login')};
+ $('#acX').onclick=acClose;$('#acSh').addEventListener('click',e=>{if(e.target.id=='acSh'&&innerWidth>=700)acClose()});$('#acBack').onclick=()=>{ACS.stu=null;acGo(ACS.prof&&ACS.prof.role=='teacher'?'t':ACS.u?'s':'login')};
  $('#acBd').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&b.tagName!='INPUT')acAct(b.dataset.act,b)});
  $('#acBd').addEventListener('change',e=>{const b=e.target.closest('input[data-act]');if(b)acAct(b.dataset.act,b)});
  $('#acBd').addEventListener('submit',e=>{e.preventDefault();acSubmit(e.target.dataset.form,e.target)});
