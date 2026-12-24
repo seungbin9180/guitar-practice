@@ -1715,7 +1715,7 @@ var CSK=['metro3','mgame','earStat','earMode','fbl','cgt','sgx','tkind','cin','c
   if(mine&&old!==String(v)&&(old!==null||window.csTouched))try{const m=meta();m[k]=Date.now();o.call(LS,'csMeta',JSON.stringify(m));if(typeof csDirty=='function')csDirty(k)}catch(e){}}}catch(e){}})();
 /* 아이폰 홈 화면 앱(iOS 26): 내용이 화면보다 짧은 탭에서는 화면이 상태바 높이만큼 짧게 잡혀 아래 탭 바가 떠요.
    문서를 늘 화면 높이 이상으로 두면 화면을 끝까지 써요. (WebKit 301108) */
-const APPV='41';
+const APPV='42';
 (function(){const ios=/iPhone|iPod/.test(navigator.userAgent)&&navigator.standalone===true;if(!ios)return;
  const fit=()=>{const pt=innerHeight>=innerWidth,H=pt?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);document.documentElement.style.minHeight=H+'px'};
  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit)})();
@@ -3411,7 +3411,7 @@ const sgRe=()=>{if(!$('#srp').hidden)rhNew();else if($('#smp').hidden)sgNew();el
 $('#sgnew').onclick=sgRe;
 ['#sgl','#sgb'].forEach(q=>$(q).onchange=sgRe);
 $('#sgts').onchange=melNew;
-['#sgtab','#sgnm'].forEach(q=>$(q).onchange=drawScore);
+['#sgtab','#sgnm'].forEach(q=>$(q).onchange=()=>drawScore());
 $('#sgk').onchange=()=>{if($('#sgk').value=='b')$('#sgg').value='ballad';sgNew()};
 $('#sgcgo').onclick=()=>{if(sgOn){sgStop();return}ac();sgOff=0;sgOn=true;SGT.start(.1);$('#sgcgo').textContent='■ 정지'};
 $$('#sgx button').forEach(b=>b.classList.toggle('on',+b.dataset.x==SGX));
